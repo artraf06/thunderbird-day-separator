@@ -38,6 +38,10 @@ CSS alone cannot solve this — it cannot compare dates in adjacent rows. A scri
 
 If the lines do not appear, open the Error Console (Ctrl+Shift+J) and temporarily add `Cu.reportError()` calls in the script to check whether it loads.
 
+## Support
+
+If this saved you some time: [buy me a coffee](https://buymeacoffee.com/artraf) ☕
+
 ## License
 
 MIT
@@ -81,6 +85,11 @@ CSS sam tego nie rozwiąże — nie potrafi porównać daty w sąsiednich wiersz
 ## Diagnostyka
 
 Jeśli linie się nie pojawiają, otwórz Konsolę błędów (Ctrl+Shift+J) i dodaj tymczasowo `Cu.reportError()` w skrypcie, żeby sprawdzić, czy się ładuje.
+
+## Wsparcie
+
+Jeśli to Ci pomogło: [postaw mi kawę](https://buymeacoffee.com/artraf) ☕
+
 
 ## Licencja
 
