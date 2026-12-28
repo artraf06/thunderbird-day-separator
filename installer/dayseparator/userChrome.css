@@ -1,12 +1,15 @@
+/* Kreska między dniami: grubość, rodzaj, kolor */
+#threadTree tr.dzien-start > td {
+  border-top: 4px solid #333 !important;
+  padding-top: 4px !important; /* odstęp pod kreską, najlepiej 0-6px */
+}
+#threadTree tr.dzien-start .card-container {
+  border-top: 1px solid transparent !important;
+}
+
 /* Nagłówki grup (gdy włączone "Pogrupowane") */
 #threadTree tr[data-properties~="dummy"] {
   border-top: 4px solid #333 !important;
   background-color: #ccd6e0 !important;
   font-weight: bold !important;
-}
-
-/* Separator między dniami w normalnej liście */
-#threadTree tr.dzien-start > td,
-#threadTree tr.dzien-start .card-container {
-  border-top: 4px solid #333 !important;
 }

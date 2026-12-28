@@ -55,6 +55,8 @@ View → Sort by → Date, and make sure "Grouped By Sort" is **unchecked**
 
 ## Customizing the line
 
+Easiest: close Thunderbird, double-click `installer/ustaw-kreski.bat`, then pick a color and thickness.
+
 Edit `userChrome.css` (in `dayseparator/` for the installer version, or in your profile's `chrome/` for the manual version) and restart Thunderbird:
 
 ```css
@@ -149,6 +151,8 @@ Widok → Sortowanie według → Daty, i upewnij się, że "Pogrupowane" jest **
 > Pliki muszą nazywać się dokładnie: `userChrome.css`, `userChrome.js`, `config.js`, `config-prefs.js`.
 
 ## Zmiana wyglądu kreski
+
+Najprościej: zamknij Thunderbirda, kliknij dwa razy `installer/ustaw-kreski.bat` i wybierz kolor oraz grubość.
 
 Otwórz `userChrome.css` (w folderze `dayseparator/` przy wersji z instalatorem, albo w `chrome/` w profilu przy wersji ręcznej) i zrestartuj Thunderbirda:
 
