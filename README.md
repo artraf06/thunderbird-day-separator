@@ -14,12 +14,12 @@ CSS alone cannot solve this — it cannot compare dates in adjacent rows. A scri
 
 ## How it works
 
-`userChrome.js` reads the `aria-label` attribute of each row in the message list, extracts the date, compares it with the previous row, and adds a `dzien-start` class when the day changes. A `MutationObserver` recalculates this while scrolling (the list is virtualized). CSS draws the line on that class.
+`userChrome.js` takes the date of each message in the list, compares it with the previous message, and adds a `dzien-start` class when the day changes. A `MutationObserver` recalculates this while scrolling (the list is virtualized). CSS draws the line on that class.
 
 ## Quick install (Windows)
 
 1. Download the repo (green **Code** button → **Download ZIP**) and extract it
-2. Right-click `installer/install.bat` → **Run as administrator**
+2. Double-click `installer/install.bat` and confirm the Windows prompt with **Yes**
 3. Restart Thunderbird, then: View → Sort by → Date, and uncheck "Grouped By Sort"
 
 Installs system-wide (all Windows users). No profile edits, no config flags needed.
@@ -72,7 +72,8 @@ background-color: #eef5fc !important;
 ## Notes
 
 - Updating Thunderbird wipes the files in the installation directory — run the installer again (or re-copy the two `program-files` files)
-- The script expects the `DD.MM.YYYY` date format in `aria-label`. For other locales, adjust the regular expression in `userChrome.js`
+- Works with any language and date format
+- Thunderbird 155 and 153.2 ESR started blocking scripts loaded from disk. If the lines disappeared after an update, download the current version and run the installer again
 - This is not an official add-on. Mozilla does not support `userChrome.js`
 
 ## Troubleshooting
@@ -81,7 +82,7 @@ If the lines do not appear, open the Error Console (Ctrl+Shift+J):
 
 - **"userChrome.js NOT FOUND"** → the loader works but the file is in the wrong place or misnamed. The message shows the exact path Thunderbird is looking in.
 - **Console completely silent, no mention of config.js** → the loader didn't start. Check that `config.js` is in the main installation folder (NOT in a `chrome` subfolder) and `config-prefs.js` is in `defaults/pref`.
-- **Script loads but no lines** → probably a different date format. Adjust the regex in `userChrome.js`.
+- **"Trying to load untrusted URI"** → you have the old `config.js`. Download the current version and install it again.
 
 
 ## Support
@@ -108,12 +109,12 @@ CSS sam tego nie rozwiąże — nie potrafi porównać daty w sąsiednich wiersz
 
 ## Jak to działa
 
-`userChrome.js` czyta atrybut `aria-label` każdego wiersza listy, wyciąga z niego datę, porównuje z poprzednim wierszem i przy zmianie dnia dokleja klasę `dzien-start`. `MutationObserver` przelicza to przy przewijaniu (lista jest wirtualizowana). CSS rysuje linię na tej klasie.
+`userChrome.js` bierze datę każdej wiadomości na liście, porównuje ją z poprzednią wiadomością i przy zmianie dnia dokleja klasę `dzien-start`. `MutationObserver` przelicza to przy przewijaniu (lista jest wirtualizowana). CSS rysuje linię na tej klasie.
 
 ## Szybka instalacja (Windows)
 
 1. Pobierz repo (zielony przycisk **Code** → **Download ZIP**) i rozpakuj
-2. Prawym na `installer/install.bat` → **Uruchom jako administrator**
+2. Kliknij dwa razy `installer/install.bat` i potwierdź pytanie Windows przyciskiem **Tak**
 3. Zrestartuj Thunderbirda, potem: Widok → Sortowanie według → Daty, i odznacz "Pogrupowane"
 
 Instaluje globalnie (dla wszystkich użytkowników Windows). Bez grzebania w profilu.
@@ -166,7 +167,8 @@ background-color: #eef5fc !important;
 ## Uwagi
 
 - Aktualizacja Thunderbirda kasuje pliki z katalogu instalacyjnego — uruchom instalator ponownie (albo skopiuj ręcznie dwa pliki z `program-files`)
-- Skrypt zakłada format daty `DD.MM.RRRR` w `aria-label`. W innej lokalizacji trzeba dostosować wyrażenie regularne w `userChrome.js`
+- Działa z każdym językiem i formatem daty
+- Thunderbird 155 i 153.2 ESR zaczęły blokować skrypty wczytywane z dysku. Jeśli kreski zniknęły po aktualizacji, pobierz aktualną wersję i uruchom instalator ponownie
 - To nie jest oficjalny dodatek. Mozilla nie wspiera `userChrome.js`
 
 ## Diagnostyka
@@ -175,7 +177,7 @@ Jeśli linie się nie pojawiają, otwórz Konsolę błędów (Ctrl+Shift+J):
 
 - **"userChrome.js NIE ZNALEZIONY"** → loader działa, ale plik jest w złym miejscu lub ma złą nazwę. Komunikat pokaże dokładną ścieżkę, w której Thunderbird szuka.
 - **Konsola całkiem cicha, żadnej wzmianki o config.js** → loader nie wystartował. Sprawdź, czy `config.js` jest w głównym folderze instalacyjnym (NIE w podfolderze `chrome`) i czy `config-prefs.js` jest w `defaults/pref`.
-- **Skrypt się ładuje, ale kresek nie ma** → prawdopodobnie inny format daty. Dostosuj wyrażenie regularne w `userChrome.js`.
+- **"Trying to load untrusted URI"** → masz stary `config.js`. Pobierz aktualną wersję i zainstaluj ponownie.
 
 ## Wsparcie
 

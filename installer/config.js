@@ -23,8 +23,10 @@ try {
   if (jsFile.exists()) {
     Services.obs.addObserver(function (win) {
       try {
-        Services.scriptloader.loadSubScript(
-          Services.io.newFileURI(jsFile).spec, win);
+        // Od Thunderbirda 155 (i 153.2 ESR) pliki z dysku wymagaja allowUnsafeURL
+        Services.scriptloader.loadSubScriptWithOptions(
+          Services.io.newFileURI(jsFile).spec,
+          { target: win, allowUnsafeURL: true });
       } catch (e) {
         Cu.reportError(e);
       }

@@ -5,8 +5,10 @@ try {
   if (cmanifest.exists()) {
     Services.obs.addObserver(function (win) {
       try {
-        Services.scriptloader.loadSubScript(
-          Services.io.newFileURI(cmanifest).spec, win);
+        // Od Thunderbirda 155 (i 153.2 ESR) pliki z dysku wymagaja allowUnsafeURL
+        Services.scriptloader.loadSubScriptWithOptions(
+          Services.io.newFileURI(cmanifest).spec,
+          { target: win, allowUnsafeURL: true });
       } catch (e) {
         Cu.reportError(e);
       }

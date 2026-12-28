@@ -11,14 +11,18 @@ echo  ============================================
 echo.
 
 net session >nul 2>&1
-if %errorlevel% neq 0 (
-  echo  BLAD: uruchom ten plik jako ADMINISTRATOR
-  echo  ^(prawy przycisk myszy - Uruchom jako administrator^)
-  echo.
-  pause
-  exit /b 1
-)
+if %errorlevel% equ 0 goto admin
+echo  Za chwile Windows zapyta o zgode - kliknij TAK.
+set "TEN_PLIK=%~f0"
+powershell -NoProfile -Command "try { Start-Process -FilePath $env:TEN_PLIK -Verb RunAs -ErrorAction Stop } catch { exit 1 }"
+if %errorlevel% equ 0 exit /b 0
+echo.
+echo  BLAD: bez uprawnien administratora nie da sie zainstalowac.
+echo.
+pause
+exit /b 1
 
+:admin
 set "TB="
 if exist "%ProgramFiles%\Mozilla Thunderbird\thunderbird.exe" set "TB=%ProgramFiles%\Mozilla Thunderbird"
 if exist "%ProgramFiles(x86)%\Mozilla Thunderbird\thunderbird.exe" set "TB=%ProgramFiles(x86)%\Mozilla Thunderbird"
@@ -50,6 +54,18 @@ if %errorlevel% equ 0 (
   exit /b 1
 )
 
+if not exist "%TB%\updated\thunderbird.exe" goto kopiuj
+echo  UWAGA: czeka pobrana aktualizacja Thunderbirda.
+echo  Skasowalaby nowe pliki, wiec najpierw trzeba ja wgrac:
+echo    1. Uruchom Thunderbirda i poczekaj, az sie zaktualizuje.
+echo    2. Zamknij go i uruchom ten instalator jeszcze raz.
+echo.
+set "ODP="
+set /p ODP="  Enter = zakoncz, T = instaluj mimo to: "
+if /i not "%ODP%"=="T" exit /b 1
+echo.
+
+:kopiuj
 echo  Kopiowanie plikow...
 
 copy /y "%~dp0config.js" "%TB%\config.js" >nul
